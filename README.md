@@ -27,17 +27,41 @@ Previous eShop versions:
 
 Or
 
-- Run the following commands in a Powershell & Terminal running as `Administrator` to automatically configure your environment with the required tools to build and run this application. (Note: A restart is required and included in the script below.)
-
-```powershell
-install-Module -Name Microsoft.WinGet.Configuration -AllowPrerelease -AcceptLicense -Force
-$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
-get-WinGetConfiguration -file .\.configurations\vside.dsc.yaml | Invoke-WinGetConfiguration -AcceptConfigurationAgreements
-```
+- **Alternative: Manual Installation** (if configuration files are missing):
+  ```powershell
+  # Install .NET 9 SDK
+  winget install Microsoft.DotNet.SDK.9
+  
+  # Install Visual Studio 2022 Community with required workloads
+  winget install Microsoft.VisualStudio.2022.Community
+  
+  # Install .NET Aspire workload
+  dotnet workload install aspire
+  
+  # Optional: Install MAUI workload for mobile apps
+  dotnet workload install maui
+  
+  # Install Docker Desktop
+  winget install Docker.DockerDesktop
+  ```
 
 Or
 
-- From Dev Home go to `Machine Configuration -> Clone repositories`. Enter the URL for this repository. In the confirmation screen look for the section `Configuration File Detected` and click `Run File`.
+- **Automated Installation** (if configuration files exist):
+  ```powershell
+  # Check if configuration file exists first
+  if (Test-Path ".\.configurations\vside.dsc.yaml") {
+    install-Module -Name Microsoft.WinGet.Configuration -AllowPrerelease -AcceptLicense -Force
+    $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+    get-WinGetConfiguration -file .\.configurations\vside.dsc.yaml | Invoke-WinGetConfiguration -AcceptConfigurationAgreements
+  } else {
+    Write-Host "Configuration file not found. Please use manual installation method above." -ForegroundColor Yellow
+  }
+  ```
+
+Or
+
+- From Dev Home go to `Machine Configuration -> Clone repositories`. Enter the URL for this repository. In the confirmation screen look for the section `Configuration File Detected` and click `Run File`. (Note: This requires the configuration files to be present in the repository)
 
 #### Mac, Linux, & Windows without Visual Studio
 - Install the latest [.NET 9 SDK](https://dot.net/download?cid=eshop)
