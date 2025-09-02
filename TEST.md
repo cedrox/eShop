@@ -1,10 +1,12 @@
-# run aspire 
+# How to run test
+
+## run aspire 
 To run Aspire, you can follow these steps:
 ```bash
 dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj
 ```
 
-# playwright
+## playwright
 Aspire solution is launch in memory on the github agent
 To see the tests in the browser when running playwright, run:
 
@@ -12,8 +14,7 @@ To see the tests in the browser when running playwright, run:
 npx playwright test --headed
 ```
 
-
-# Service tests
+## Service tests
 
 This test fixture uses Aspire for integration testing rather than mocking services.
 
