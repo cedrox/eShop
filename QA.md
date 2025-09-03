@@ -18,7 +18,7 @@ The eShop project implements a **multi-layered testing approach** that combines 
 
 ### Layer 1A: API Unit Testing (Traditional Unit Tests)
 
-**Target**: API Services (Basket, Catalog, Ordering APIs)
+**Target**: API Services (Basket, Ordering)
 **Framework**: xUnit + Mocking frameworks
 **Purpose**: Fast, isolated testing of API business logic and domain models
 
@@ -47,6 +47,8 @@ public void AddItem_ShouldIncreaseQuantity_WhenItemExists()
     mockRepository.Verify(r => r.UpdateAsync(It.IsAny<Basket>()), Times.Once);
 }
 ```
+
+**Note:** The unit tests are performed at the service level and do not make actual HTTP API calls. Instead, they test the business logic and service methods directly, without invoking the API endpoints.
 
 #### Quality Focus Areas
 - **Domain Logic**: Business rules and calculations
