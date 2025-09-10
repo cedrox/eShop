@@ -12,3 +12,7 @@ https://github.com/microsoft/playwright-mcp
 
 
 
+## how to run the tests
+
+prompt: 
+Explore https://localhost:7298/
