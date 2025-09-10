@@ -31,13 +31,17 @@ https://github.com/microsoft/playwright-mcp
  */
 ```
 3. Start the MCP server
-4. Use the context file generate_tests.prompt.md and the file you created before.
-4. Use the prompt:
+4. Use the context file generate_tests.prompt.md and the file you created before.5. Use the prompt:
 Follow instructions in generate_tests.prompt.md.
 Generate a Playwright test for the following scenario
 FilterItems
+6. Once the test is generated, update the file playwright.config.ts to include the new test file in the testMatch "e2e tests logged in" or "e2e tests without logged in" section
+
 
 ### Demo 2: exploratory and edge case testing
 
-prompt: 
-Explore https://localhost:7298/
+1. Use the context file explore_tests.prompt.md
+2. Start the MCP server and the aspire application
+3. Use the prompt: 
+         Explore https://localhost:7298/
+4. test in your browser and continue to iterate to discover new scenarios and edge cases not covered by existing tests.
