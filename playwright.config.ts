@@ -45,7 +45,7 @@ export default defineConfig({
     },
     {
       name: 'e2e tests without logged in',
-      testMatch: ['**/BrowseItemTest.spec.ts'],
+      testMatch: ['**/BrowseItemTest.spec.ts', '**/FilterItemsTest.spec.ts'],
     }
     // {
     //   name: 'chromium',
@@ -91,6 +91,6 @@ export default defineConfig({
     stderr: 'pipe',
     stdout: 'pipe',
     timeout: process.env.CI ? (5 * 60_000) : 60_000,
-    ignoreHTTPSErrors: false,
+    ignoreHTTPSErrors: true,
   },
 });

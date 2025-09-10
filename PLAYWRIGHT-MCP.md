@@ -14,5 +14,30 @@ https://github.com/microsoft/playwright-mcp
 
 ## how to run the tests
 
+### Demo 1: workflow base on Scenario 
+1. Create a file called BrowseItemTest.spec.ts in the e2e directory
+2. Add the following header comments to the file as a comment. Ideally using GHERKIN syntax for the scenario
+```
+/**
+ * @file BrowseItemTest.spec.ts
+ * @description This test verifies that a user can browse items on the eShop application.
+ * 
+ * Scenario: User browses items on the eShop application
+ * Given the user is on the home page
+ * When the user navigates to the "Electronics" category
+ * Then the user should see a list of electronic items
+ * When the user selects an item from the list
+ * Then the user should see the item details page
+ */
+```
+3. Start the MCP server
+4. Use the context file generate_tests.prompt.md and the file you created before.
+4. Use the prompt:
+Follow instructions in generate_tests.prompt.md.
+Generate a Playwright test for the following scenario
+FilterItems
+
+### Demo 2: exploratory and edge case testing
+
 prompt: 
 Explore https://localhost:7298/
