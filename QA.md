@@ -459,7 +459,15 @@ test('Browse Items', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Adventurer GPS Watch' })).toBeVisible();
 });
 ```
+#### Installation Commands
+In the root folder
 
+```bash
+dotnet dev-certs https --trust
+npm install 
+npx playwright install chromium
+
+```
 #### Execution Commands
 ```bash
 # Run with visible browser for debugging
