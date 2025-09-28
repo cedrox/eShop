@@ -9,3 +9,5 @@
  * When the user selects an item from the list
  * Then the user should see the item details page
  */
+
+// TODO: run mcp command from PLAYWRIGHT-MCP.md to generate the test
