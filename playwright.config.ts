@@ -45,7 +45,7 @@ export default defineConfig({
     },
     {
       name: 'e2e tests without logged in',
-      testMatch: ['**/BrowseItemTest.spec.ts', '**/FilterItemsTest.spec.ts'],
+      testMatch: ['**/BrowseItemTest.spec.ts', '**/FilterItemsTest.spec.ts', '**/BrowseElectronicTest.spec.ts'],
     },
     {
       name: 'e2e tests exploratory',
