@@ -12,7 +12,7 @@ The eShop project implements a **multi-layered testing approach** that combines 
 2. **Real-World Validation** - Integration tests with Aspire for production-like scenarios
 3. **Multi-Platform Assurance** - Cross-platform testing for MAUI applications
 4. **Infrastructure Validation** - Container-based testing with real services
-5. **End-to-End Coverage** - Browser testing with Playwright
+5. **End-to-End Coverage** - Browser testing with Playwright **executed at PR time** before main branch integration
 
 ## Test Organization Overview
 
@@ -110,7 +110,7 @@ flowchart LR
     
     subgraph "🐌 End-to-End (minutes)"
         direction TB
-        E2E[Playwright Tests<br/>TypeScript ✅<br/>Real Browser 🌐]
+        E2E[Playwright Tests<br/>TypeScript ✅<br/>Real Browser 🌐<br/>⚡ **PR-Time Execution**]
     end
     
     UA --> IA
@@ -395,6 +395,7 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
 **Target**: Complete user workflows
 **Framework**: Playwright with TypeScript
 **Purpose**: Browser-based functional testing
+**⚡ Key Timing**: **E2E tests are executed during Pull Request (PR) validation** - ensuring quality before code reaches the main branch
 
 ```mermaid
 flowchart LR
@@ -446,9 +447,18 @@ export default defineConfig({
 });
 ```
 
+### ⚡ PR-Time Execution Model
+
+**Critical Quality Gate**: E2E tests serve as the **final validation checkpoint** before code merges to main branch:
+
+- **When**: During Pull Request validation (ephemeral PR environment)
+- **Purpose**: Validate complete user workflows before main branch integration
+- **Benefit**: Catch integration issues and user experience problems early
+- **Impact**: Ensures main branch always contains fully validated, user-tested code
+
 #### Test Examples
 ```typescript
-// BrowseItemTest.spec.ts
+// BrowseItemTest.spec.ts - Validates core user workflow at PR time
 test('Browse Items', async ({ page }) => {
   await page.goto('/');
 
@@ -480,6 +490,40 @@ npx playwright test
 npx playwright test BrowseItemTest.spec.ts
 ```
 
+#### ⚡ Pull Request Quality Gate Workflow
+
+**E2E tests are a MANDATORY quality gate during PR validation:**
+
+```mermaid
+flowchart LR
+    subgraph PR["🔀 Pull Request Process"]
+        A[Developer<br/>Creates PR] --> B[Unit Tests<br/>✅ Must Pass]
+        B --> C[Integration Tests<br/>✅ Must Pass]
+        C --> D[E2E Tests<br/>🎭 **Playwright**<br/>✅ Must Pass]
+        D --> E[Code Review<br/>👥 Manual Review]
+        E --> F[Merge to Main<br/>🚀 Protected Branch]
+    end
+    
+    D -.-> G[❌ Blocks Merge if Failed<br/>User workflows broken]
+    F -.-> H[✅ Main Branch Always<br/>User-Tested & Ready]
+    
+    classDef prStep fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef e2eStep fill:#fff3e0,stroke:#f57c00,stroke-width:3px
+    classDef successStep fill:#e8f5e8,stroke:#4caf50,stroke-width:2px
+    classDef failStep fill:#ffebee,stroke:#f44336,stroke-width:2px
+    
+    class A,B,C,E prStep
+    class D e2eStep
+    class F,H successStep
+    class G failStep
+```
+
+**Key Benefits of PR-Time E2E Testing:**
+- 🛡️ **Quality Gate**: Prevents broken user workflows from reaching main branch
+- ⚡ **Early Detection**: Catches integration issues before they impact team/users
+- 🔄 **Fast Feedback**: Immediate notification if user experience is compromised
+- 🚀 **Confidence**: Main branch always deployable with verified user workflows
+
 ## Quality Assurance Processes
 
 ### Test Execution Strategy
@@ -502,20 +546,33 @@ flowchart TD
         D3 --> D3B[cd tests/Catalog.FunctionalTests<br/>dotnet test --filter Category=Catalog.FunctionalTests]
     end
     
+    subgraph "⚡ Pull Request Validation 🔍"
+        direction TB
+        PR1[Quality Gates Before Main]
+        PR2[E2E Validation at PR Time]
+        PR3[Complete Workflow Testing]
+        
+        PR1 --> PR1A[Unit Tests ✅<br/>Integration Tests ✅]
+        PR2 --> PR2A[npx playwright test<br/>🎭 End-to-end browser testing]
+        PR3 --> PR3A[User workflow validation<br/>before main branch merge]
+    end
+    
     subgraph "CI/CD Pipeline 🚀"
         direction TB
         C1[Launch Aspire Application]
         C2[Run All Test Suites]
-        C3[End-to-End Validation]
+        C3[Post-Merge Validation]
         
         C1 --> C1A[dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj]
         C2 --> C2A[dotnet test<br/>All unit and integration tests]
-        C3 --> C3A[npx playwright test<br/>End-to-end tests]
+        C3 --> C3A[Continuous monitoring<br/>& smoke tests]
     end
     
-    D1 --> C1
-    D2 --> C1
-    D3 --> C2
+    D1 --> PR1
+    D2 --> PR1
+    D3 --> PR2
+    PR2 --> C1
+    PR3 --> C2
 ```
 
 #### Development Phase
@@ -543,14 +600,32 @@ cd tests/Catalog.FunctionalTests
 dotnet test --filter "Category=Catalog.FunctionalTests"
 ```
 
-#### CI/CD Pipeline
+#### ⚡ Pull Request Validation (Before Main Branch)
+```bash
+# E2E tests run during PR validation - BEFORE code reaches main
+# This ensures complete user workflow validation prior to merge
+
+# 1. Unit and Integration tests must pass first
+dotnet test # Fast feedback validation
+
+# 2. End-to-End validation at PR time
+npx playwright test # Browser-based workflow testing
+# ✅ User can browse products
+# ✅ User can add items to cart
+# ✅ User can complete checkout flow
+# ✅ Authentication workflows work
+
+# 3. Only after ALL tests pass, code can merge to main
+```
+
+#### CI/CD Pipeline (Post-Merge to Main)
 ```bash
 # Launch Aspire application
 dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj
 
-# Run all test suites
+# Run all test suites for continuous validation
 dotnet test # All unit and integration tests
-npx playwright test # End-to-end tests
+npx playwright test # Additional E2E validation in deployed environment
 ```
 
 ### Authentication & Authorization QA
@@ -856,42 +931,16 @@ dotnet run --project eShop.AppHost   # Aspire orchestration validation
 - **Performance Baselines**: Include basic performance assertions
 
 ### For End-to-End Testing
-- **User Journey Focus**: Test complete workflows from user perspective
+- **⚡ PR-Time Execution**: E2E tests MUST run during Pull Request validation, not after merge to main
+- **Quality Gate Philosophy**: Treat E2E tests as mandatory checkpoint before main branch integration
+- **User Journey Focus**: Test complete workflows from user perspective at PR time
 - **Page Object Pattern**: Organize selectors and interactions
-- **Stable Selectors**: Use reliable element selection strategies
-- **Environment Independence**: Tests should work across environments
+- **Stable Selectors**: Use reliable element selection strategies for consistent PR validation
+- **Environment Independence**: Tests should work in ephemeral PR environments and production
 - **Visual Validation**: Include key visual elements verification
 - **Mobile Responsiveness**: Test across different viewport sizes
-
-## Test Data Management
-
-```mermaid
-flowchart LR
-    subgraph "Test Data Strategy 📊"
-        direction TB
-        
-        subgraph "Unit Tests"
-            UD[In-Memory Test Data<br/>🏃‍♂️ Fast generation]
-            UB[Builder Pattern<br/>🔧 Flexible creation]
-        end
-        
-        subgraph "Integration Tests"  
-            IS[Seeded Database<br/>🌱 Consistent state]
-            IC[Container Data<br/>🐳 Isolated per test]
-        end
-        
-        subgraph "E2E Tests"
-            ED[Demo Data<br/>🎭 User-like scenarios]
-            ER[Reset Between Tests<br/>🔄 Clean state]
-        end
-    end
-```
-
-### Test Data Recommendations
-- **Unit Tests**: Use object builders and in-memory data
-- **Integration Tests**: Seed containers with consistent test data
-- **E2E Tests**: Use realistic demo data that reflects user scenarios
-- **Data Isolation**: Ensure tests don't interfere with each other
+- **Fast Feedback**: Ensure E2E tests provide rapid feedback to developers during PR process
+- **Blocking Strategy**: Configure PR protection rules to prevent merge if E2E tests fail
 
 ## Conclusion
 
@@ -934,6 +983,7 @@ mindmap
 
 1. **Comprehensive Test Coverage** - Multiple testing strategies for different components
 2. **Modern Infrastructure Testing** - Aspire-based integration tests with real containers
+3. **⚡ PR-Time Quality Gates** - End-to-End tests execute during Pull Request validation, ensuring main branch always contains user-tested code
 3. **Fast Development Feedback** - Unit tests provide immediate validation
 4. **Production Confidence** - Container-based testing mirrors production environment
 5. **Cross-Platform Validation** - MAUI testing ensures multi-platform compatibility
@@ -953,7 +1003,7 @@ mindmap
 The eShop testing strategy ensures:
 - **Developer Productivity**: Fast unit tests enable rapid development cycles
 - **System Reliability**: Integration tests catch configuration and deployment issues
-- **User Experience**: End-to-end tests validate complete user journeys
+- **⚡ User Experience at PR Time**: End-to-end tests validate complete user journeys BEFORE code reaches main branch
 - **Multi-Platform Quality**: MAUI tests ensure consistent behavior across platforms
 - **Production Readiness**: Container-based testing validates real-world scenarios
 
