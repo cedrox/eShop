@@ -398,8 +398,6 @@ public class CatalogContextSeed : IDbSeeder<CatalogContext>
 }
 ```
 
-
-
 ---
 
 ## End-to-End Test Data Management
@@ -407,8 +405,6 @@ public class CatalogContextSeed : IDbSeeder<CatalogContext>
 ### Aspire Orchestration for Full-Stack Data
 
 **Strategy**: Use complete application stack with realistic data scenarios.
-
-
 
 ### Current E2E Data Approach
 
@@ -435,14 +431,6 @@ test('Browse Items', async ({ page }) => {
 ```
 
 > **Note**: For more sophisticated E2E data management patterns, see the Advanced Data Management section below.
-
----
-
-
-
----
-
-
 
 ---
 
@@ -996,6 +984,18 @@ public class TestDataQualityTests
 }
 ```
 
+---
+
+## ⚠️ Important Notice
+
+**The techniques described in the "Advanced Data Management Techniques" section above are theoretical enhancements and are NOT currently implemented in the eShop project.**
+
+For the **actual implemented patterns**, refer to:
+- `tests/Ordering.UnitTests/Builders.cs` - Real OrderBuilder implementation
+- `tests/Catalog.FunctionalTests/CatalogApiFixture.cs` - Real Aspire integration
+- `tests/Ordering.FunctionalTests/OrderingApiFixture.cs` - Real container management
+
+The current implementation provides solid, working test data management that follows proven patterns suitable for the eShop project's complexity and requirements.
 ---
 
 ## ⚠️ Important Notice

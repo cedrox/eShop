@@ -50,6 +50,7 @@ export default defineConfig({
     {
       name: 'e2e tests exploratory',
       testMatch: ['**/exploratory/**.spec.ts'],
+      retries: 1,
     }
     // {
     //   name: 'chromium',

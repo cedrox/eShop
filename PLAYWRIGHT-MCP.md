@@ -1,4 +1,3 @@
-
 # MCP for playwright
 
 ## Usefull links
@@ -10,14 +9,12 @@ https://playwright.dev/agents/playwright-mcp-generating-tests
 
 https://github.com/microsoft/playwright-mcp
 
-
-
 ## how to run the tests
 
 ### Demo 1: workflow base on Scenario 
 1. Create a file called BrowseItemTest.spec.ts in the e2e directory
 2. Add the following header comments to the file as a comment. Ideally using GHERKIN syntax for the scenario
-```
+```gherkin
 /**
  * @file BrowseElectronicTest.spec.ts
  * @description This test verifies that a user can browse items from electronics category on the eShop application.
@@ -51,7 +48,6 @@ The applicatoin is already running on port 5045
 You can show the browser in playwright (add argument --headed)
 
 6. Once the test is generated, update the file playwright.config.ts to include the new test file in the testMatch "e2e tests logged in" or "e2e tests without logged in" section
-
 
 ### Demo 2: exploratory and edge case testing
 

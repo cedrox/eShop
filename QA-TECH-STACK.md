@@ -13,6 +13,7 @@ This document provides a comprehensive overview of the testing technologies, fra
 **Used in**: Basket.UnitTests, Ordering.UnitTests, ClientApp.UnitTests
 
 #### Key Characteristics
+
 ```csharp
 [TestClass]
 public class BasketServiceTests
@@ -22,14 +23,14 @@ public class BasketServiceTests
     {
         // Arrange, Act, Assert pattern
     }
-    
+
     [TestInitialize]
     public void Setup()
     {
         // Per-test initialization
     }
-    
-    [TestCleanup] 
+
+    [TestCleanup]
     public void Cleanup()
     {
         // Per-test cleanup
@@ -38,6 +39,7 @@ public class BasketServiceTests
 ```
 
 #### Advantages
+
 - **Microsoft First-Party**: Native Visual Studio integration
 - **IntelliSense Support**: Excellent debugging and test discovery
 - **Enterprise Ready**: Built-in support for advanced testing scenarios
@@ -45,6 +47,7 @@ public class BasketServiceTests
 - **Test Categories**: Built-in support for test categorization
 
 #### Project Integration
+
 ```xml
 <PackageReference Include="MSTest.TestAdapter" />
 <PackageReference Include="MSTest.TestFramework" />
@@ -56,6 +59,7 @@ public class BasketServiceTests
 **Used in**: Ordering.FunctionalTests, Catalog.FunctionalTests
 
 #### Key Characteristics
+
 ```csharp
 public class OrderingApiTests : IClassFixture<OrderingApiFixture>
 {
@@ -64,7 +68,7 @@ public class OrderingApiTests : IClassFixture<OrderingApiFixture>
     {
         // Test implementation
     }
-    
+
     [Theory]
     [InlineData("test1")]
     [InlineData("test2")]
@@ -76,6 +80,7 @@ public class OrderingApiTests : IClassFixture<OrderingApiFixture>
 ```
 
 #### Advantages
+
 - **Modern Architecture**: Designed for .NET from the ground up
 - **Better Parallelization**: Superior parallel test execution
 - **Extensible**: Rich ecosystem of extensions
@@ -83,6 +88,7 @@ public class OrderingApiTests : IClassFixture<OrderingApiFixture>
 - **IClassFixture**: Sophisticated test sharing mechanisms
 
 #### Project Integration
+
 ```xml
 <PackageReference Include="xunit" />
 <PackageReference Include="xunit.runner.visualstudio" />
@@ -93,15 +99,15 @@ public class OrderingApiTests : IClassFixture<OrderingApiFixture>
 
 #### Comparison with Current Frameworks
 
-| Feature | MSTest | xUnit | NUnit |
-|---------|--------|--------|-------|
-| **Microsoft Integration** | ✅ Native | ⚠️ Good | ⚠️ Good |
-| **Parallel Execution** | ✅ Built-in | ✅ Excellent | ✅ Good |
-| **Parameterized Tests** | ✅ DataRow | ✅ Theory/InlineData | ✅ TestCase |
-| **Fixture Support** | ✅ TestInitialize | ✅ IClassFixture | ✅ SetUp/TearDown |
-| **Community Adoption** | ⚠️ Medium | ✅ High | ✅ High |
-| **Learning Curve** | ✅ Low | ⚠️ Medium | ⚠️ Medium |
-| **Enterprise Features** | ✅ Rich | ⚠️ Basic | ✅ Rich |
+| Feature                   | MSTest            | xUnit                | NUnit             |
+| ------------------------- | ----------------- | -------------------- | ----------------- |
+| **Microsoft Integration** | ✅ Native         | ⚠️ Good              | ⚠️ Good           |
+| **Parallel Execution**    | ✅ Built-in       | ✅ Excellent         | ✅ Good           |
+| **Parameterized Tests**   | ✅ DataRow        | ✅ Theory/InlineData | ✅ TestCase       |
+| **Fixture Support**       | ✅ TestInitialize | ✅ IClassFixture     | ✅ SetUp/TearDown |
+| **Community Adoption**    | ⚠️ Medium         | ✅ High              | ✅ High           |
+| **Learning Curve**        | ✅ Low            | ⚠️ Medium            | ⚠️ Medium         |
+| **Enterprise Features**   | ✅ Rich           | ⚠️ Basic             | ✅ Rich           |
 
 **Recommendation**: Continue with MSTest for unit tests and xUnit for integration tests to maintain consistency with Aspire ecosystem.
 
@@ -109,11 +115,10 @@ public class OrderingApiTests : IClassFixture<OrderingApiFixture>
 
 ## Mocking and Substitution Libraries
 
-### NSubstitute
-
-**Primary mocking framework used across all unit test projects**
+### Primary mocking framework used
 
 #### Key Features
+
 ```csharp
 // Creating mocks
 var mockRepository = Substitute.For<IBasketRepository>();
@@ -135,6 +140,7 @@ mockRepository.GetBasketAsync(Arg.Any<string>())
 ```
 
 #### Advantages Over Alternatives
+
 - **Fluent API**: More readable than Moq
 - **Type Safety**: Strong compile-time checking
 - **Less Verbose**: Simpler syntax compared to Microsoft Fakes
@@ -142,6 +148,7 @@ mockRepository.GetBasketAsync(Arg.Any<string>())
 - **Async-First**: Native support for async/await patterns
 
 #### Project Integration
+
 ```xml
 <PackageReference Include="NSubstitute" />
 <PackageReference Include="NSubstitute.Analyzers.CSharp">
@@ -151,6 +158,7 @@ mockRepository.GetBasketAsync(Arg.Any<string>())
 ```
 
 #### Common Usage Patterns in eShop
+
 ```csharp
 // Repository mocking pattern
 var mockRepository = Substitute.For<IBasketRepository>();
@@ -171,25 +179,24 @@ var orderingService = new OrderingService(mockRepository, mockEventBus, logger);
 
 ## Integration Testing Infrastructure
 
-### .NET Aspire
-
-**Container orchestration and service integration testing platform**
+### Container orchestration and service
 
 #### Key Components
+
 ```csharp
 public sealed class OrderingApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private readonly IHost _app;
-    
+
     public OrderingApiFixture()
     {
         var appBuilder = DistributedApplication.CreateBuilder(options);
-        
+
         // Real PostgreSQL with extensions
         Postgres = appBuilder.AddPostgres("OrderingDB")
             .WithImage("ankane/pgvector")
             .WithImageTag("latest");
-            
+
         // Real Identity service
         IdentityApi = appBuilder.AddProject<Projects.Identity_API>("identity-api")
             .WithReference(IdentityDB);
@@ -198,12 +205,14 @@ public sealed class OrderingApiFixture : WebApplicationFactory<Program>, IAsyncL
 ```
 
 #### Infrastructure Services
+
 - **Container Infrastructure**: Real database services for integration testing
 - **Redis**: Caching and session management
 - **RabbitMQ**: Event-driven messaging
 - **Identity Server**: Authentication and authorization
 
 #### Benefits for Testing
+
 - **Real Infrastructure**: No mocking of infrastructure concerns
 - **Container Isolation**: Each test fixture gets isolated environment
 - **Production Parity**: Same container images as production
@@ -217,6 +226,7 @@ public sealed class OrderingApiFixture : WebApplicationFactory<Program>, IAsyncL
 ### Built-in .NET Analyzers
 
 #### Enabled Analyzers
+
 ```xml
 <PropertyGroup>
   <AnalysisLevel>latest</AnalysisLevel>
@@ -226,6 +236,7 @@ public sealed class OrderingApiFixture : WebApplicationFactory<Program>, IAsyncL
 ```
 
 #### Key Rules Enabled
+
 - **Nullable Reference Types**: Prevents null reference exceptions
 - **Code Style Rules**: Enforces consistent formatting
 - **Design Rules**: Validates API design patterns
@@ -234,9 +245,10 @@ public sealed class OrderingApiFixture : WebApplicationFactory<Program>, IAsyncL
 
 ### NSubstitute.Analyzers.CSharp
 
-**Compile-time validation of mock usage**
+**Compile-time validation of mocking**
 
 #### Detects Common Issues
+
 ```csharp
 // ❌ Incorrect - Analyzer catches this
 mockRepository.Setup(x => x.GetBasketAsync()); // Missing Returns
@@ -247,6 +259,7 @@ mockRepository.GetBasketAsync(Arg.Any<string>())
 ```
 
 #### Prevented Anti-patterns
+
 - Missing `.Returns()` calls on void methods
 - Incorrect argument matchers
 - Unreachable code after `.Throws()`
@@ -255,8 +268,6 @@ mockRepository.GetBasketAsync(Arg.Any<string>())
 ---
 
 ## Testing Utilities and Helpers
-
-
 
 ### Test Server Call Context (gRPC Testing)
 
@@ -280,8 +291,6 @@ public static class TestServerCallContext
 
 ---
 
-
-
 ---
 
 ## Performance and Load Testing
@@ -291,6 +300,7 @@ public static class TestServerCallContext
 **Missing Technologies** (Recommendations for future implementation):
 
 #### NBomber (.NET Load Testing)
+
 ```csharp
 // Example implementation for API load testing
 var scenario = Scenario.Create("basket_api_load", async context =>
@@ -308,6 +318,7 @@ NBomberRunner
 ```
 
 #### BenchmarkDotNet (Micro-benchmarks)
+
 ```csharp
 [MemoryDiagnoser]
 [SimpleJob(RuntimeMoniker.Net90)]
@@ -331,6 +342,7 @@ public class BasketServiceBenchmarks
 **Missing Technologies** (Recommendations):
 
 #### Spectral (OpenAPI Linting)
+
 ```yaml
 # .spectral.yml configuration
 extends: ["@stoplight/spectral:oas"]
@@ -342,6 +354,7 @@ rules:
 ```
 
 #### Contract Testing with Pact
+
 ```csharp
 // Consumer contract testing
 [Test]
@@ -370,7 +383,7 @@ public async Task GetBasket_ReturnsValidBasket()
         });
 
     var result = await _basketApiClient.GetBasketAsync("123");
-    
+
     Assert.IsNotNull(result);
     _mockProviderService.VerifyInteractions();
 }
@@ -383,6 +396,7 @@ public async Task GetBasket_ReturnsValidBasket()
 ### Current Implementation
 
 #### Static Application Security Testing (SAST)
+
 - **Built-in .NET Security Rules**: Compile-time security analysis
 - **NuGet Package Vulnerability Scanning**: Automated dependency checking
 - **Code Analysis Rules**: Security-focused code quality rules
@@ -392,6 +406,7 @@ public async Task GetBasket_ReturnsValidBasket()
 **Recommended Additions**:
 
 ##### Security Code Scan
+
 ```xml
 <PackageReference Include="SecurityCodeScan.VS2019" Version="5.6.7">
   <PrivateAssets>all</PrivateAssets>
@@ -400,6 +415,7 @@ public async Task GetBasket_ReturnsValidBasket()
 ```
 
 ##### OWASP ZAP Integration
+
 ```csharp
 // Example integration for DAST
 public class SecurityTests
@@ -410,7 +426,7 @@ public class SecurityTests
         var zapClient = new ZapClient("http://localhost:8080");
         await zapClient.StartBaselineScan("https://localhost:7298");
         var report = await zapClient.GetScanResults();
-        
+
         Assert.That(report.HighRiskAlerts.Count, Is.EqualTo(0));
     }
 }
@@ -426,12 +442,12 @@ public class SecurityTests
 # Testing pipeline integration
 - name: Run Unit Tests
   run: dotnet test --configuration Release --logger trx --collect:"XPlat Code Coverage"
-  
-- name: Run Integration Tests  
+
+- name: Run Integration Tests
   run: |
     docker compose up -d
     dotnet test tests/**.FunctionalTests/*.csproj --configuration Release
-    
+
 - name: Run E2E Tests
   run: |
     dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj &
@@ -439,6 +455,7 @@ public class SecurityTests
 ```
 
 ### Test Result Processing
+
 - **TRX Format**: Native Visual Studio test result format
 - **Code Coverage**: XPlat Code Coverage integration
 - **Test Reporting**: HTML reports for CI/CD dashboards
@@ -447,33 +464,36 @@ public class SecurityTests
 
 ## Technology Decision Matrix
 
-| Aspect | Current Choice | Alternative | Rationale |
-|--------|---------------|-------------|-----------|
-| **Unit Test Framework** | MSTest | xUnit, NUnit | Microsoft ecosystem alignment, enterprise features |
-| **Integration Framework** | xUnit + Aspire | TestContainers | Better Aspire integration, container orchestration |
-| **Mocking Library** | NSubstitute | Moq, Microsoft Fakes | Cleaner syntax, better async support |
-| **Infrastructure Testing** | Real PostgreSQL | In-Memory, SQLite | Production parity, container orchestration |
-| **Load Testing** | ❌ Missing | NBomber, k6 | **Recommendation**: Add NBomber for .NET alignment |
-| **Security Testing** | Basic SAST | OWASP ZAP, Checkmarx | **Gap**: Need DAST implementation |
-| **Contract Testing** | ❌ Missing | Pact, Spectral | **Recommendation**: Add for microservice contracts |
+| Aspect                     | Current Choice  | Alternative          | Rationale                                          |
+| -------------------------- | --------------- | -------------------- | -------------------------------------------------- |
+| **Unit Test Framework**    | MSTest          | xUnit, NUnit         | Microsoft ecosystem alignment, enterprise features |
+| **Integration Framework**  | xUnit + Aspire  | TestContainers       | Better Aspire integration, container orchestration |
+| **Mocking Library**        | NSubstitute     | Moq, Microsoft Fakes | Cleaner syntax, better async support               |
+| **Infrastructure Testing** | Real PostgreSQL | In-Memory, SQLite    | Production parity, container orchestration         |
+| **Load Testing**           | ❌ Missing      | NBomber, k6          | **Recommendation**: Add NBomber for .NET alignment |
+| **Security Testing**       | Basic SAST      | OWASP ZAP, Checkmarx | **Gap**: Need DAST implementation                  |
+| **Contract Testing**       | ❌ Missing      | Pact, Spectral       | **Recommendation**: Add for microservice contracts |
 
 ---
 
 ## Best Practices and Recommendations
 
 ### Current Strengths
+
 1. **Framework Consistency**: MSTest for units, xUnit for integration
 2. **Modern Mocking**: NSubstitute with analyzer support
 3. **Real Infrastructure**: Aspire container testing
 4. **Comprehensive Coverage**: Unit → Integration → E2E pipeline
 
 ### Immediate Improvements
+
 1. **Add Missing Catalog.UnitTests**: Complete unit test coverage
 2. **Enhance Mocking Patterns**: Standardize mock setup and verification approaches
 3. **Add Performance Testing**: Integrate NBomber for load testing
 4. **Security Testing Enhancement**: Add DAST capabilities
 
 ### Future Enhancements
+
 1. **Contract Testing**: Implement Pact for API contracts
 2. **Mutation Testing**: Add Stryker.NET for test quality validation
 3. **Property-Based Testing**: Consider FsCheck for edge case discovery
