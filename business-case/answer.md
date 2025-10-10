@@ -88,98 +88,27 @@
 
 ## 4. MVP Plan & Executive Wrap-up (8 minutes)
 
-### Strategic Decision: Mobile AR Shopping Assistant
+### Key Differences Highlighted:
 
-Based on executive discussion, we recommend **Solution 2: Mobile AR Shopping Assistant** for the following reasons:
-- Only €20k additional investment over web solution
-- Breakthrough competitive differentiation
-- Higher user engagement and retention
-- Viral marketing potential through social sharing
-- Future-proof technology platform
+Solution 1: 8-week timeline vs. 10-week for Solution 2
+Solution 1: €120k vs. €150k investment  
+Solution 1: Focus on SEO and digital dominance vs. GenAI + AR experience revolution
+Solution 1: 280% ROI vs. 340% ROI (higher returns from breakthrough GenAI capabilities)
 
-### 10-Week Implementation Timeline
+### Strategic Decision: GenAI + AR Shopping Assistant
 
-#### Phase 1 (Weeks 1-3): Foundation
-- .NET MAUI development environment setup
-- AR framework integration (ARKit/ARCore)
-- Cloud infrastructure and API gateway
-- Computer Vision API integration
+If we are focusing on customer experience, we recommend **Solution 2: GenAI + AR Shopping Assistant** for the following reasons:
+- Only €30k additional investment over web solution
+- Breakthrough competitive differentiation through generative AI
+- Highest user engagement through AI conversations and AR experiences
+- Viral marketing potential through AI-generated social content
+- Future-proof technology platform combining best of GenAI and AR
 
-#### Phase 2 (Weeks 4-7): Core Features
-- Product recognition model training
-- AR overlay system for product information
-- Visual product search implementation
-- Basic try-on functionality for key categories
-
-#### Phase 3 (Weeks 8-10): Integration & Launch
-- Product catalog API integration
-- User authentication and profiles
-- Device testing across iOS/Android platforms
-- App store submission and beta testing
-
-### 30/60/90-Day Success Milestones
-
-#### 30 Days - Foundation Complete
-- **Deliverable**: AR shopping assistant live for beta testing
-- **Metrics**: System uptime, initial user engagement
-- **Success Criteria**: App functional on 90% of target devices
-
-#### 60 Days - Market Launch
-- **Deliverable**: Public app store availability
-- **Metrics**: 10k+ downloads, 4.0+ app store rating
-- **Success Criteria**: 25% longer session times vs. web
-
-#### 90 Days - Value Demonstration
-- **Deliverable**: Quantified business impact report
-- **Metrics**: 25% conversion improvement, ROI calculation
-- **Success Criteria**: 30% reduction in size-related returns
-
-### Investment Summary
-
-#### CAPEX (Build) - €140k
-- Mobile Development Team (10 weeks): €80k
-- AR & Computer Vision Setup: €30k
-- Cloud Infrastructure & APIs: €15k
-- Testing & App Store Deployment: €10k
-- Security & Compliance: €5k
-
-#### OPEX (Run) - €12k/month
-- Cloud AI Services: €5k/month
-- Mobile Infrastructure: €3k/month
-- App Store Fees: €2k/month
-- Support & Analytics: €2k/month
-
-#### ROI Projection
-- **Break-even**: Month 8
-- **12-Month ROI**: 320%
-- **Strategic Value**: Foundation for future AR commerce features
-
-### Ownership & Accountability
-
-#### Internal Teams
-- **Apps Squad**: Mobile development and user experience (Lead: CTO)
-- **Data Squad**: AI model training and computer vision (Lead: Data Lead)
-- **Platform Squad**: Cloud infrastructure and DevSecOps (Lead: Platform Lead)
-
-#### External Partners
-- **AR Development**: Specialized AR consultancy if needed
-- **Cloud Provider**: Azure/AWS with EU compliance guarantees
-- **App Store**: Apple/Google app store management
-
-### Success Metrics & KPIs
-
-#### Business Impact (Primary)
-- **User Engagement**: 40% longer session times vs. web
-- **Conversion Rate**: 25% increase through AR try-on features
-- **Return Reduction**: 30% fewer size/fit related returns
-- **App Downloads**: 100k downloads within 6 months
-- **Store Traffic**: 20% increase in physical store visits
-
-#### Technical Performance (Secondary)
-- **AR Response Time**: <1 second for product recognition
-- **App Stability**: <0.1% crash rate for AR functionality
-- **Battery Efficiency**: <15% battery drain per 30-minute session
-- **User Satisfaction**: 4.5+ star rating in app stores
+If we are focusing on risk minimization, budget constraints and team skilling, we recommend **Solution 1: Web-Based Chat Assistant** for the following reasons:
+- Lower initial investment (€120k vs. €150k)
+- Proven technology stack with lower complexity
+- We can base our solution on existing eShop architecture and skills
+- Reduced training requirements for internal teams
 
 ---
 
@@ -188,9 +117,9 @@ Based on executive discussion, we recommend **Solution 2: Mobile AR Shopping Ass
 ### Executive Asks & Decisions Required
 
 #### Immediate Actions (This Week)
-- [ ] **CEO Decision**: Approve €140k Mobile AR Shopping Assistant budget
+- [ ] **CEO Decision**: Approve €150k GenAI + AR Shopping Assistant budget
 - [ ] **CTO Commitment**: Assign squad resources and 10-week timeline
-- [ ] **Procurement**: Initiate cloud services and tooling procurement
+- [ ] **Procurement**: Initiate cloud services and Azure OpenAI access
 
 #### Next Steps (Week 2)
 - [ ] **Technical Workshop**: 2-hour architecture deep-dive session
@@ -203,9 +132,9 @@ Based on executive discussion, we recommend **Solution 2: Mobile AR Shopping Ass
 - [ ] **Risk Management**: Weekly risk review and mitigation planning
 
 ### Key Decision Points for Discussion
-1. **Budget Confirmation**: €140k investment vs. €120k web alternative
+1. **Budget Confirmation**: €150k investment vs. €120k web alternative
 2. **Timeline Commitment**: 10-week delivery with squad dedication
-3. **Risk Appetite**: Medium-risk AR technology vs. low-risk web chat
+3. **Risk Appetite**: Medium-risk GenAI + AR technology vs. low-risk web chat
 4. **Success Definition**: Alignment on primary KPIs and measurement
 
 ### Competitive Intelligence
@@ -216,14 +145,14 @@ Based on executive discussion, we recommend **Solution 2: Mobile AR Shopping Ass
 ---
 
 ### Executive Summary
-**Investment**: €140k CAPEX + €12k/month OPEX  
+**Investment**: €150k CAPEX + €15k/month OPEX  
 **Timeline**: 10 weeks to market launch  
-**ROI**: 320% return within 12 months  
-**Strategic Value**: Market leadership in AR retail technology  
+**ROI**: 340% return within 12 months  
+**Strategic Value**: Market leadership in GenAI + AR retail technology  
 **Risk Level**: Medium, mitigated through phased approach  
 
 ### Final Question
-**Are we ready to revolutionize Nexora's customer experience with AR technology?** 🚀
+**Are we ready to revolutionize Nexora's customer experience with Generative AI and AR technology?** 🚀
 
 ---
 
