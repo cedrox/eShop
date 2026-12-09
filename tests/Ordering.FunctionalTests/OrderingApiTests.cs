@@ -27,8 +27,8 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
     public async Task GetAllStoredOrdersWorks()
     {
         // Act
-        var response = await _httpClient.GetAsync("api/orders");
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.GetAsync("api/orders", TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         response.EnsureSuccessStatusCode();
 
         // Assert
@@ -43,8 +43,8 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.Empty.ToString() } }
         };
-        var response = await _httpClient.PutAsync("/api/orders/cancel", content);
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.PutAsync("/api/orders/cancel", content, TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -58,8 +58,8 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.NewGuid().ToString() } }
         };
-        var response = await _httpClient.PutAsync("api/orders/cancel", content);
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.PutAsync("api/orders/cancel", content, TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
@@ -73,8 +73,8 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.Empty.ToString() } }
         };
-        var response = await _httpClient.PutAsync("api/orders/ship", content);
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.PutAsync("api/orders/ship", content, TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -88,29 +88,17 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.NewGuid().ToString() } }
         };
-        var response = await _httpClient.PutAsync("api/orders/ship", content);
+        var response = await _httpClient.PutAsync("api/orders/ship", content, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
     }
 
     [Fact]
-    public async Task GetAllOrdersCardType()
-    {
-        // Act 1
-        var response = await _httpClient.GetAsync("api/orders/cardtypes");
-        var s = await response.Content.ReadAsStringAsync();
-        response.EnsureSuccessStatusCode();
-
-        // Assert
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-    }
-
-    [Fact]
     public async Task GetStoredOrdersWithOrderId()
     {
         // Act
-        var response = await _httpClient.GetAsync("api/orders/1");
+        var response = await _httpClient.GetAsync("api/orders/1", TestContext.Current.CancellationToken);
         var responseStatus = response.StatusCode;
 
         // Assert
@@ -125,8 +113,8 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.Empty.ToString() } }
         };
-        var response = await _httpClient.PostAsync("api/orders", content);
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.PostAsync("api/orders", content, TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -146,14 +134,13 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
             Quantity = 1,
             PictureUrl = null
         };
-        var cardExpirationDate = Convert.ToDateTime("2023-12-22T12:34:24.334Z");
-        var OrderRequest = new CreateOrderRequest("1", "TestUser", null, null, null, null, null, "XXXXXXXXXXXX0005", "Test User", cardExpirationDate, "test buyer", 1, null, new List<BasketItem> { item });
+        var OrderRequest = new CreateOrderRequest("1", "TestUser", null, null, null, null, null, "pm_test_123", null, new List<BasketItem> { item });
         var content = new StringContent(JsonSerializer.Serialize(OrderRequest), UTF8Encoding.UTF8, "application/json")
         {
             Headers = { { "x-requestid", Guid.NewGuid().ToString() } }
         };
-        var response = await _httpClient.PostAsync("api/orders", content);
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.PostAsync("api/orders", content, TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -178,8 +165,8 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.NewGuid().ToString() } }
         };
-        var response = await _httpClient.PostAsync("api/orders/draft", content);
-        var s = await response.Content.ReadAsStringAsync();
+        var response = await _httpClient.PostAsync("api/orders/draft", content, TestContext.Current.CancellationToken);
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -193,9 +180,9 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
         {
             Headers = { { "x-requestid", Guid.NewGuid().ToString() } }
         };
-        var response = await _httpClient.PostAsync("api/orders/draft", content);
+        var response = await _httpClient.PostAsync("api/orders/draft", content, TestContext.Current.CancellationToken);
 
-        var s = await response.Content.ReadAsStringAsync();
+        var s = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         var responseData = JsonSerializer.Deserialize<OrderDraftDTO>(s, new JsonSerializerOptions() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

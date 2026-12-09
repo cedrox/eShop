@@ -4,26 +4,18 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Primitives;
-using Microsoft.OpenApi.Any;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
+using System.Text.Json.Nodes;
 
 namespace eShop.ServiceDefaults;
 
 internal static class OpenApiOptionsExtensions
 {
-    public static OpenApiOptions ApplyApiVersionInfo(this OpenApiOptions options, string title, string description)
+    public static OpenApiOptions ApplyApiVersionInfo(this OpenApiOptions options, ApiVersionDescription apiDescription, string title, string description)
     {
         options.AddDocumentTransformer((document, context, cancellationToken) =>
         {
-            var versionedDescriptionProvider = context.ApplicationServices.GetService<IApiVersionDescriptionProvider>();
-            var apiDescription = versionedDescriptionProvider?.ApiVersionDescriptions
-                .SingleOrDefault(description => description.GroupName == context.DocumentName);
-            if (apiDescription is null)
-            {
-                return Task.CompletedTask;
-            }
             document.Info.Version = apiDescription.ApiVersion.ToString();
             document.Info.Title = title;
             document.Info.Description = BuildDescription(apiDescription, description);
@@ -116,19 +108,17 @@ internal static class OpenApiOptionsExtensions
                 return Task.CompletedTask;
             }
 
+            operation.Responses ??= new OpenApiResponses();
             operation.Responses.TryAdd("401", new OpenApiResponse { Description = "Unauthorized" });
             operation.Responses.TryAdd("403", new OpenApiResponse { Description = "Forbidden" });
 
-            var oAuthScheme = new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "oauth2" }
-            };
+            var oAuthScheme = new OpenApiSecuritySchemeReference("oauth2", null);
 
             operation.Security = new List<OpenApiSecurityRequirement>
             {
                 new()
                 {
-                    [oAuthScheme] = scopes
+                    [oAuthScheme] = scopes.ToList()
                 }
             };
 
@@ -141,8 +131,10 @@ internal static class OpenApiOptionsExtensions
     {
         options.AddOperationTransformer((operation, context, cancellationToken) =>
         {
-            var apiDescription = context.Description;
-            operation.Deprecated |= apiDescription.IsDeprecated();
+            operation.Deprecated = operation.Deprecated || context.Description.ActionDescriptor.EndpointMetadata
+                .OfType<ObsoleteAttribute>()
+                .Any();
+
             return Task.CompletedTask;
         });
         return options;
@@ -152,41 +144,13 @@ internal static class OpenApiOptionsExtensions
     {
         options.AddOperationTransformer((operation, context, cancellationToken) =>
         {
-            // Find parameter named "api-version" and add a description to it
-            var apiVersionParameter = operation.Parameters.FirstOrDefault(p => p.Name == "api-version");
-            if (apiVersionParameter is not null)
+            // Add an example for the API version parameter and remove the default value
+            var apiVersionParameter = operation.Parameters?.FirstOrDefault(p => p.Name == "api-version");
+            if (apiVersionParameter?.Schema is OpenApiSchema { Default: { }} targetSchema)
             {
-                apiVersionParameter.Description = "The API version, in the format 'major.minor'.";
-                switch (context.DocumentName) {
-                    case "v1":
-                        apiVersionParameter.Schema.Example = new OpenApiString("1.0");
-                        break;
-                    case "v2":
-                        apiVersionParameter.Schema.Example = new OpenApiString("2.0");
-                        break;
-                }
+                targetSchema.Examples = [targetSchema.Default];
+                targetSchema.Default = null;
             }
-            return Task.CompletedTask;
-        });
-        return options;
-    }
-
-    // This extension method adds a schema transformer that sets "nullable" to false for all optional properties.
-    public static OpenApiOptions ApplySchemaNullableFalse(this OpenApiOptions options)
-    {
-        options.AddSchemaTransformer((schema, context, cancellationToken) =>
-        {
-            if (schema.Properties is not null)
-            {
-                foreach (var property in schema.Properties)
-                {
-                    if (schema.Required?.Contains(property.Key) != true)
-                    {
-                        property.Value.Nullable = false;
-                    }
-                }
-            }
-
             return Task.CompletedTask;
         });
         return options;
@@ -203,7 +167,7 @@ internal static class OpenApiOptionsExtensions
             }
 
             var identityUrlExternal = identitySection.GetRequiredValue("Url");
-            var scopes = identitySection.GetRequiredSection("Scopes").GetChildren().ToDictionary(p => p.Key, p => p.Value);
+            var scopes = identitySection.GetRequiredSection("Scopes").GetChildren().ToDictionary(p => p.Key, p => p.Value ?? string.Empty);
             var securityScheme = new OpenApiSecurityScheme
             {
                 Type = SecuritySchemeType.OAuth2,
@@ -219,6 +183,7 @@ internal static class OpenApiOptionsExtensions
                 }
             };
             document.Components ??= new();
+            document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
             document.Components.SecuritySchemes.Add("oauth2", securityScheme);
             return Task.CompletedTask;
         }

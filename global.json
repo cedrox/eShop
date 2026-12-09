@@ -1,7 +1,13 @@
 {
   "sdk": {
-    "version": "9.0.200",
+    "version": "11.0.100",
     "rollForward": "latestFeature",
-    "allowPrerelease": true
+    "allowPrerelease": false
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  },
+  "msbuild-sdks": {
+    "MSTest.Sdk": "4.5.3"
   }
 }
