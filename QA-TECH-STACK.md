@@ -245,7 +245,7 @@ public sealed class OrderingApiFixture : WebApplicationFactory<Program>, IAsyncL
 
 ### NSubstitute.Analyzers.CSharp
 
-**Compile-time validation of mocking**
+Compile-time validation of mocking.
 
 #### Detects Common Issues
 

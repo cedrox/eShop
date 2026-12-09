@@ -480,7 +480,7 @@ The eShop project currently implements:
 5. **Container-Based Seeding**: Database seeding through Aspire fixtures
 
 ### 📁 Current Test Structure
-```
+```text
 tests/
 ├── Basket.UnitTests/           # Basic in-memory test data
 ├── Ordering.UnitTests/         # Builder pattern (Builders.cs)
@@ -984,18 +984,6 @@ public class TestDataQualityTests
 }
 ```
 
----
-
-## ⚠️ Important Notice
-
-**The techniques described in the "Advanced Data Management Techniques" section above are theoretical enhancements and are NOT currently implemented in the eShop project.**
-
-For the **actual implemented patterns**, refer to:
-- `tests/Ordering.UnitTests/Builders.cs` - Real OrderBuilder implementation
-- `tests/Catalog.FunctionalTests/CatalogApiFixture.cs` - Real Aspire integration
-- `tests/Ordering.FunctionalTests/OrderingApiFixture.cs` - Real container management
-
-The current implementation provides solid, working test data management that follows proven patterns suitable for the eShop project's complexity and requirements.
 ---
 
 ## ⚠️ Important Notice

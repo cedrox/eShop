@@ -6,7 +6,7 @@ This document defines a comprehensive development lifecycle environment schema t
 
 ## Environment Pipeline Flow
 
-```
+```text
 DEV → PR → INT → UAT → PPD → PRD
 ```
 
@@ -409,7 +409,7 @@ graph TD
 ## Deployment Strategies by Environment
 
 | Environment | Strategy | Frequency | Approval | Rollback |
-|-------------|----------|-----------|----------|----------|
+| ------------- | ---------- | ----------- | ---------- | ---------- |
 | DEV | Direct | On-demand | None | Manual |
 | PR | Ephemeral | On PR creation | Automated | N/A |
 | INT | Rolling | Multiple/day | Automated | Automated |

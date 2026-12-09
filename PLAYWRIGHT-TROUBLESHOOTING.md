@@ -58,7 +58,7 @@ If the port is in use, either:
 
 ### 6. Environment Variables
 Make sure your `.env` file contains:
-```
+```dotenv
 ESHOP_USE_HTTP_ENDPOINTS=1
 USERNAME1=bob
 PASSWORD=Pass123$

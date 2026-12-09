@@ -6,7 +6,7 @@
 Native mobile application with advanced **Generative AI shopping assistant** featuring augmented reality, computer vision, and LLM-powered conversational commerce to revolutionize customer experience through AI-generated content and sustainable competitive advantage.
 
 ### Strategic Philosophy
-*"Combine breakthrough AR experience with generative AI intelligence for next-generation retail"*
+> "Combine breakthrough AR experience with generative AI intelligence for next-generation retail"
 
 ---
 
@@ -287,7 +287,6 @@ journey
 - **Customer Data**: Visual preferences and behavior data enhance personalization
 - **Omnichannel Integration**: Seamless connection between mobile, web, and physical stores
 - **Future Platform**: Extensible foundation for next-generation retail experiences
-
 
 ---
 ---

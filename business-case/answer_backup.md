@@ -1,7 +1,7 @@
 # Nexora Retail - Cloud & AI Modernization Strategy
 
 ## Meeting Overview (45 minutes)
-*Structured presentation addressing CEO and CTO requirements for AI integration and progressive modernization*
+> Structured presentation addressing CEO and CTO requirements for AI integration and progressive modernization
 
 ---
 
@@ -78,7 +78,7 @@
 ### Decision Framework
 
 | Criteria | Option 1 (Web Chat) | Option 2 (Mobile AR) |
-|----------|---------------------|---------------------|
+| ---------- | --------------------- | --------------------- |
 | **Speed to Market** | ⭐⭐⭐⭐⭐ (8 weeks) | ⭐⭐⭐⭐ (10 weeks) |
 | **Budget Fit** | ⭐⭐⭐⭐⭐ (€120k) | ⭐⭐⭐⭐ (€140k) |
 | **Risk Level** | ⭐⭐⭐⭐⭐ (Very Low) | ⭐⭐⭐ (Medium) |
@@ -89,7 +89,7 @@
 | **Viral Marketing Potential** | ⭐⭐ (Limited) | ⭐⭐⭐⭐⭐ (High) |
 
 ### Strategic Recommendation 🎯
-**Option 2: Mobile AR Shopping Assistant**
+#### Option 2: Mobile AR Shopping Assistant
 - **Rationale**: Only €20k more investment for significant competitive advantage
 - **Market Position**: First-to-market AR shopping in European sports retail
 - **Customer Value**: Revolutionary shopping experience drives loyalty
@@ -261,8 +261,8 @@
 4. **Success Definition**: Align on measurable outcomes
 
 ### Open Floor for Questions
-*Ready to address any technical, business, or strategic concerns*
+*Ready to address any technical, business, or strategic concerns.*
 
 ---
 
-*Thank you for your time. Let's transform Nexora's customer experience together! 🚀*
+> Thank you for your time. Let's transform Nexora's customer experience together! 🚀

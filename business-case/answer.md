@@ -1,7 +1,7 @@
 # Nexora Retail - AI Shopping Assistant Business Case
 
 ## Meeting Overview (45 minutes)
-*Executive presentation for CEO and CTO on AI shopping assistant implementation*
+> Executive presentation for CEO and CTO on AI shopping assistant implementation
 
 ---
 
@@ -78,7 +78,6 @@
 - **What if user adoption is low?**: A/B testing, user feedback integration
 - **What if budget increases?**: Modular approach allows scope adjustment
 - **What if competitors copy?**: First-mover advantage and continuous innovation
-
 
 ---
 

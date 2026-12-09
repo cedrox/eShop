@@ -189,7 +189,7 @@ Create `tests/TEST-NAMING-CONVENTIONS.md`:
 
 ##### Mock Service Patterns
 Create `tests/MOCKING-GUIDELINES.md`:
-```markdown
+````markdown
 # Mocking Guidelines
 
 ## Repository Mocking with NSubstitute
@@ -207,11 +207,11 @@ var service = new BasketService(
     mockRepository, 
     NullLogger<BasketService>.Instance);
 ```
-```
+````
 
 ##### Test Data Builders
 Create `tests/TEST-DATA-BUILDERS.md`:
-```markdown
+````markdown
 # Test Data Builders
 
 ## Object Mother Pattern
@@ -233,10 +233,11 @@ public static class BasketTestData
     };
 }
 ```
+````
 
 ##### Test Categorization Guidelines
 Create `tests/TEST-CATEGORIES.md`:
-```markdown
+````markdown
 # Test Categories and Organization
 
 ## Category Attributes
@@ -253,7 +254,7 @@ dotnet test --filter TestCategory=Unit
 # Run integration tests
 dotnet test --filter TestCategory=Integration
 ```
-```
+````
 
 ### 4. Test Data Strategy Standardization
 

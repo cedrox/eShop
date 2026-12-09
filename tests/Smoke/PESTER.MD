@@ -1,5 +1,4 @@
 
-
 # What is Pester?
 Pester is PowerShell's testing framework, similar to how Jest works for JavaScript or RSpec for Ruby. It's the standard tool for writing unit tests, integration tests, and other automated tests in PowerShell.
 

@@ -39,15 +39,15 @@ https://github.com/microsoft/playwright-mcp
  * Then the user should see the message details
  */
 ```
-3. Start the MCP server
-4. Use the context file generate_tests.prompt.md and the file you created before.5. Use the prompt:
+1. Start the MCP server
+2. Use the context file generate_tests.prompt.md and the file you created before.5. Use the prompt:
 Follow instructions in generate_tests.prompt.md.
 Generate a Playwright test for the following scenario: BrowseElectronicTest.spec.ts
 Optional: 
 The applicatoin is already running on port 5045
 You can show the browser in playwright (add argument --headed)
 
-6. Once the test is generated, update the file playwright.config.ts to include the new test file in the testMatch "e2e tests logged in" or "e2e tests without logged in" section
+3. Once the test is generated, update the file playwright.config.ts to include the new test file in the testMatch "e2e tests logged in" or "e2e tests without logged in" section
 
 ### Demo 2: exploratory and edge case testing
 
