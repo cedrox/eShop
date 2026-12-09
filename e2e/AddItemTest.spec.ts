@@ -1,17 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { addProductToCart, emptyCart } from './cart-helpers';
 
 test('Add item to the cart', async ({ page }) => {
- 
-  await page.goto('/');
+  await emptyCart(page);
+  await addProductToCart(page, 'Adventurer GPS Watch');
 
-  await expect(page.getByRole('heading', { name: 'Ready for a new adventure?' })).toBeVisible();
-  await page.getByRole('link', { name: 'Adventurer GPS Watch' }).click();
-  await page.getByRole('button', { name: 'Add to shopping bag' }).click();
-  await page.getByRole('link', { name: 'shopping bag' }).click();
-  await page.getByRole('heading', { name: 'Shopping bag' }).click();
-
-  await page.getByText('Total').nth(1).click();
-  await page.getByLabel('product quantity').getByText('1');
-
-  await expect.poll(() => page.getByLabel('product quantity').count()).toBeGreaterThan(0);
+  await page.locator('.in-cart').getByRole('link', { name: 'shopping bag' }).click();
+  await expect(page.getByRole('heading', { name: 'Shopping bag', exact: true })).toBeVisible();
+  await expect(page.getByText('Adventurer GPS Watch')).toBeVisible();
+  await expect(page.locator('[data-cart-quantity-input]')).toHaveValue('1');
 });
