@@ -6,19 +6,18 @@ using eShop.ClientApp.ViewModels.Base;
 
 namespace eShop.ClientApp.ViewModels;
 
-[QueryProperty(nameof(OrderNumber), "OrderNumber")]
-public partial class OrderDetailViewModel : ViewModelBase
+public partial class OrderDetailViewModel : ViewModelBase, IQueryAttributable
 {
     private readonly IAppEnvironmentService _appEnvironmentService;
     private readonly ISettingsService _settingsService;
 
-    [ObservableProperty] private bool _isSubmittedOrder;
+    [ObservableProperty] public partial bool IsSubmittedOrder { get; set; }
 
-    [ObservableProperty] private Order _order;
+    [ObservableProperty] public partial Order Order { get; set; }
 
-    [ObservableProperty] private int _orderNumber;
+    [ObservableProperty] public partial int OrderNumber { get; set; }
 
-    [ObservableProperty] private string _orderStatusText;
+    [ObservableProperty] public partial string OrderStatusText { get; set; }
 
     public OrderDetailViewModel(
         IAppEnvironmentService appEnvironmentService,
@@ -57,5 +56,20 @@ public partial class OrderDetailViewModel : ViewModelBase
         }
 
         IsSubmittedOrder = false;
+    }
+
+    public override void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue("OrderNumber", out var orderNumber))
+        {
+            if (orderNumber is string orderNumberString && int.TryParse(orderNumberString, out var parsedOrderNumber))
+            {
+                OrderNumber = parsedOrderNumber;
+            }
+            else if (orderNumber is int intOrderNumber)
+            {
+                OrderNumber = intOrderNumber;
+            }
+        }
     }
 }

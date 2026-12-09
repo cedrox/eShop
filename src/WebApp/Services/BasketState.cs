@@ -97,11 +97,7 @@ public class BasketState(
             State: checkoutInfo.State!,
             Country: checkoutInfo.Country!,
             ZipCode: checkoutInfo.ZipCode!,
-            CardNumber: "1111222233334444",
-            CardHolderName: "TESTUSER",
-            CardExpiration: DateTime.UtcNow.AddYears(1),
-            CardSecurityNumber: "111",
-            CardTypeId: checkoutInfo.CardTypeId,
+            PaymentToken: "pm_sample_visa",
             Buyer: buyerId,
             Items: [.. orderItems]);
         await orderingService.CreateOrder(request, checkoutInfo.RequestId);
@@ -111,8 +107,11 @@ public class BasketState(
     private Task NotifyChangeSubscribersAsync()
         => Task.WhenAll(_changeSubscriptions.Select(s => s.NotifyAsync()));
 
+    // The authentication state is read on demand for each operation and never cached, so it can't go stale.
+#pragma warning disable BL0013
     private async Task<ClaimsPrincipal> GetUserAsync()
         => (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
+#pragma warning restore BL0013
 
     private Task<IReadOnlyCollection<BasketItem>> FetchBasketItemsAsync()
     {
@@ -163,10 +162,6 @@ public record CreateOrderRequest(
     string State,
     string Country,
     string ZipCode,
-    string CardNumber,
-    string CardHolderName,
-    DateTime CardExpiration,
-    string CardSecurityNumber,
-    int CardTypeId,
+    string PaymentToken,
     string Buyer,
     List<BasketItem> Items);

@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.1",
+  "openapi": "3.2.0",
   "info": {
     "title": "eShop - Catalog HTTP API",
     "description": "The Catalog Microservice HTTP API. This is a Data-Driven/CRUD microservice sample",
@@ -19,10 +19,15 @@
             "name": "ids",
             "in": "query",
             "description": "List of ids for catalog items to return",
+            "required": true,
             "schema": {
               "type": "array",
               "items": {
-                "type": "integer",
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
                 "format": "int32"
               }
             }
@@ -33,8 +38,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -80,6 +87,7 @@
             "description": "The catalog item id",
             "required": true,
             "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
               "type": "integer",
               "format": "int32"
             }
@@ -90,8 +98,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -106,18 +116,18 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
+          },
+          "404": {
+            "description": "Not Found"
           }
         }
       },
@@ -135,6 +145,7 @@
             "description": "The id of the catalog item to delete",
             "required": true,
             "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
               "type": "integer",
               "format": "int32"
             }
@@ -145,8 +156,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -175,6 +188,7 @@
             "description": "The catalog item id",
             "required": true,
             "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
               "type": "integer",
               "format": "int32"
             }
@@ -185,15 +199,14 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
         "responses": {
-          "404": {
-            "description": "Not Found"
-          },
           "200": {
             "description": "OK",
             "content": {
@@ -258,6 +271,77 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/catalog/items/facets": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "summary": "Get catalog facet counts",
+        "description": "Get per-brand and per-type item counts for the current filter selection, used to drive the catalog filter badges without transferring every item to the client.",
+        "operationId": "GetCatalogFacets",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "The types the counts should be evaluated within. Repeat the parameter to include multiple types.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              }
+            }
+          },
+          {
+            "name": "brand",
+            "in": "query",
+            "description": "The brands the counts should be evaluated within. Repeat the parameter to include multiple brands.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              }
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The API version, in the format 'major.minor'.",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogFacets"
+                }
+              }
+            }
           }
         }
       }
@@ -277,8 +361,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -324,8 +410,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -371,8 +459,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -383,7 +473,8 @@
                 "$ref": "#/components/schemas/CatalogItem"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -414,7 +505,11 @@
             "in": "query",
             "description": "Number of items to return in a single page of results",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 10
             }
@@ -424,7 +519,11 @@
             "in": "query",
             "description": "The index of the page of results to return",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 0
             }
@@ -435,8 +534,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -477,8 +578,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -489,7 +592,8 @@
                 "$ref": "#/components/schemas/CatalogItem"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -498,7 +602,7 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
@@ -508,7 +612,7 @@
           "404": {
             "description": "Not Found",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
@@ -532,7 +636,11 @@
             "in": "query",
             "description": "Number of items to return in a single page of results",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 10
             }
@@ -542,7 +650,11 @@
             "in": "query",
             "description": "The index of the page of results to return",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 0
             }
@@ -563,8 +675,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -606,7 +720,11 @@
             "in": "query",
             "description": "Number of items to return in a single page of results",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 10
             }
@@ -616,7 +734,11 @@
             "in": "query",
             "description": "The index of the page of results to return",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 0
             }
@@ -637,8 +759,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -680,7 +804,11 @@
             "in": "query",
             "description": "Number of items to return in a single page of results",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 10
             }
@@ -690,7 +818,11 @@
             "in": "query",
             "description": "The index of the page of results to return",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 0
             }
@@ -701,7 +833,11 @@
             "description": "The type of items to return",
             "required": true,
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32"
             }
           },
@@ -711,7 +847,11 @@
             "description": "The brand of items to return",
             "required": true,
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32"
             }
           },
@@ -721,8 +861,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -764,7 +906,11 @@
             "in": "query",
             "description": "Number of items to return in a single page of results",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 10
             }
@@ -774,7 +920,11 @@
             "in": "query",
             "description": "The index of the page of results to return",
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 0
             }
@@ -785,7 +935,11 @@
             "description": "The brand of items to return",
             "required": true,
             "schema": {
-              "type": "integer",
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32"
             }
           },
@@ -795,8 +949,10 @@
             "description": "The API version, in the format 'major.minor'.",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "1.0"
+              "enum": [
+                "1.0"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -834,12 +990,79 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "brand": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
+          }
+        }
+      },
+      "CatalogFacetCount": {
+        "required": [
+          "id",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "count": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "CatalogFacets": {
+        "required": [
+          "brandCounts",
+          "typeCounts",
+          "brandTotal",
+          "typeTotal"
+        ],
+        "type": "object",
+        "properties": {
+          "brandCounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogFacetCount"
+            }
+          },
+          "typeCounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogFacetCount"
+            }
+          },
+          "brandTotal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "typeTotal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -850,47 +1073,94 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "description": {
             "type": "string"
           },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "price": {
-            "type": "number",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
             "format": "double"
           },
           "pictureFileName": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "catalogTypeId": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "catalogType": {
-            "$ref": "#/components/schemas/CatalogType"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogType"
+              }
+            ]
           },
           "catalogBrandId": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "catalogBrand": {
-            "$ref": "#/components/schemas/CatalogBrand"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogBrand"
+              }
+            ]
           },
           "availableStock": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "restockThreshold": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "maxStockThreshold": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "onReorder": {
@@ -905,12 +1175,15 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "type": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           }
         }
       },
@@ -924,23 +1197,34 @@
         "type": "object",
         "properties": {
           "pageIndex": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "pageSize": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "count": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int64"
           },
           "data": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CatalogItem"
-            },
-            "nullable": true
+            }
           }
         }
       },
@@ -948,20 +1232,37 @@
         "type": "object",
         "properties": {
           "type": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "title": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "status": {
-            "type": "integer",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "detail": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "instance": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       }
@@ -969,19 +1270,19 @@
   },
   "tags": [
     {
-      "name": "Items"
+      "name": "Brands"
     },
     {
       "name": "Catalog"
     },
     {
-      "name": "Types"
-    },
-    {
-      "name": "Brands"
+      "name": "Items"
     },
     {
       "name": "Search"
+    },
+    {
+      "name": "Types"
     }
   ]
 }
