@@ -10,7 +10,6 @@ dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj
 Aspire solution is launch in memory on the github agent
 To see the tests in the browser when running playwright, run:
 
-
 Load these variables into your PowerShell session:
 ```powershell
 Get-Content .\e2e\.env | Where-Object { $_ -and $_ -notmatch '^\s*#' } | ForEach-Object { $kv = $_ -split '=',2; if($kv.Count -eq 2){ $name=$kv[0].Trim(); $val=$kv[1].Trim().Trim('"').Trim("'"); Set-Item -Path "Env:$name" -Value $val } }

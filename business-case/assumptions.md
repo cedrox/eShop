@@ -42,7 +42,7 @@ The focus is specifically on AI shopping assistant solutions with two distinct t
 ## Technical Implementation Strategy
 
 ### Solution 1: Web Chat Assistant
-**Build Phase (€120k - 8 weeks)**
+#### Build Phase (€120k - 8 weeks)
 - **Frontend Integration**: Chat widget integration into existing website (€10k)
 - **Natural Language Processing**: Azure AI Language services setup (€15k)
 - **Knowledge Base**: Product catalog integration and training data preparation (€20k)
@@ -58,7 +58,7 @@ The focus is specifically on AI shopping assistant solutions with two distinct t
 - Hosting: Azure Web Apps with CDN
 
 ### Solution 2: Mobile AR Assistant  
-**Build Phase (€140k - 10 weeks)**
+#### Build Phase (€140k - 10 weeks)
 - **Mobile App Development**: .NET MAUI cross-platform application (€30k)
 - **AR Framework Integration**: ARKit/ARCore implementation (€25k)
 - **Computer Vision**: Azure Computer Vision API and custom models (€25k)
@@ -76,28 +76,28 @@ The focus is specifically on AI shopping assistant solutions with two distinct t
 ## Cost Analysis Deep Dive
 
 ### Solution 1: Web Chat Assistant
-**CAPEX (Build) - €120k**
+#### CAPEX (Build) - €120k
 - Development Team (8 weeks): €70k
 - AI Services Setup & Training: €25k
 - Cloud Infrastructure Configuration: €10k
 - Testing & Quality Assurance: €10k
 - Security & Compliance Implementation: €5k
 
-**OPEX (Run) - €8k/month**
+#### OPEX (Run) - €8k/month
 - Cloud Infrastructure: €3k/month
 - AI Services (language processing): €2k/month
 - Support & Monitoring: €2k/month
 - Continuous improvement & updates: €1k/month
 
 ### Solution 2: Mobile AR Assistant
-**CAPEX (Build) - €140k**
+#### CAPEX (Build) - €140k
 - Mobile Development Team (10 weeks): €80k
 - AR & Computer Vision Setup: €30k
 - Cloud Infrastructure & APIs: €15k
 - Device Testing & App Store: €10k
 - Security & Compliance: €5k
 
-**OPEX (Run) - €12k/month**
+#### OPEX (Run) - €12k/month
 - Cloud AI Services (computer vision, ML): €5k/month
 - Mobile Infrastructure (API gateway, CDN): €3k/month
 - App Store Fees & Updates: €2k/month

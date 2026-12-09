@@ -6,7 +6,7 @@
 Web-first AI shopping assistant strategy focusing on search engine optimization and digital presence expansion through conversational commerce, building incrementally on existing web infrastructure.
 
 ### Strategic Philosophy
-*"Dominate search results and digital ecosystem through conversational AI"*
+> "Dominate search results and digital ecosystem through conversational AI"
 
 ---
 

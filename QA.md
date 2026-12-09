@@ -686,7 +686,7 @@ public new async Task DisposeAsync()
 ## Testing Strategy Comparison Matrix
 
 | Quality Aspect | API Unit Tests (MSTest) | ClientApp Unit Tests (MSTest) | Integration Tests (Aspire) | E2E Tests (Playwright) |
-|----------------|----------------------|----------------------------|--------------------------|----------------------|
+| ---------------- | ---------------------- | ---------------------------- | -------------------------- | ---------------------- |
 | **Execution Speed** | ⚡ Very Fast (ms) | ⚡ Very Fast (ms) | 🐢 Slower (container startup) | 🐌 Slowest (browser) |
 | **Infrastructure** | ❌ None required | ❌ None required | ✅ Real containers & services | ✅ Full application stack |
 | **Isolation Level** | ✅ Complete isolation | ✅ Complete isolation | 🔄 Service-level isolation | 🌍 End-to-end scenarios |
@@ -768,7 +768,7 @@ _appEnvironmentService = new AppEnvironmentService(
 #### Key Differences
 
 | Aspect | API Unit Tests | ClientApp Unit Tests |
-|--------|----------------|---------------------|
+| -------- | ---------------- | --------------------- |
 | **Framework** | MSTest + NSubstitute | MSTest + MAUI |
 | **Architecture** | Server-side/Backend | Client-side/Frontend |
 | **Dependencies** | Repositories, Services, gRPC | Navigation, UI Services, ViewModels |
@@ -984,10 +984,10 @@ mindmap
 1. **Comprehensive Test Coverage** - Multiple testing strategies for different components
 2. **Modern Infrastructure Testing** - Aspire-based integration tests with real containers
 3. **⚡ PR-Time Quality Gates** - End-to-End tests execute during Pull Request validation, ensuring main branch always contains user-tested code
-3. **Fast Development Feedback** - Unit tests provide immediate validation
-4. **Production Confidence** - Container-based testing mirrors production environment
-5. **Cross-Platform Validation** - MAUI testing ensures multi-platform compatibility
-6. **End-to-End Assurance** - Browser testing validates complete user workflows
+4. **Fast Development Feedback** - Unit tests provide immediate validation
+5. **Production Confidence** - Container-based testing mirrors production environment
+6. **Cross-Platform Validation** - MAUI testing ensures multi-platform compatibility
+7. **End-to-End Assurance** - Browser testing validates complete user workflows
 
 ### Areas for Improvement
 
