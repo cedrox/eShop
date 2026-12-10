@@ -395,7 +395,7 @@ public sealed class OrderingApiTests : IClassFixture<OrderingApiFixture>
 **Target**: Complete user workflows
 **Framework**: Playwright with TypeScript
 **Purpose**: Browser-based functional testing
-**⚡ Key Timing**: **E2E tests are executed during Pull Request (PR) validation** - ensuring quality before code reaches the main branch
+**Timing**: E2E tests run for PRs and pushes to `main` that match the Web path filter, and for every manual full QA run.
 
 ```mermaid
 flowchart LR
@@ -449,12 +449,7 @@ export default defineConfig({
 
 ### ⚡ PR-Time Execution Model
 
-**Critical Quality Gate**: E2E tests serve as the **final validation checkpoint** before code merges to main branch:
-
-- **When**: During Pull Request validation (ephemeral PR environment)
-- **Purpose**: Validate complete user workflows before main branch integration
-- **Benefit**: Catch integration issues and user experience problems early
-- **Impact**: Ensures main branch always contains fully validated, user-tested code
+On PRs that match the Web path filter, the Playwright job runs independently of the .NET Web tests. See [Pull Request Validation](#pull-request-validation) for suite selection and the final status check.
 
 #### Test Examples
 ```typescript
@@ -492,29 +487,28 @@ npx playwright test BrowseItemTest.spec.ts
 
 #### ⚡ Pull Request Quality Gate Workflow
 
-**E2E tests are a MANDATORY quality gate during PR validation:**
+For PRs that select the Web suites, the final `verify` check requires both the Web .NET and Playwright jobs to pass:
 
 ```mermaid
 flowchart LR
     subgraph PR["🔀 Pull Request Process"]
-        A[Developer<br/>Creates PR] --> B[Unit Tests<br/>✅ Must Pass]
-        B --> C[Integration Tests<br/>✅ Must Pass]
-        C --> D[E2E Tests<br/>🎭 **Playwright**<br/>✅ Must Pass]
-        D --> E[Code Review<br/>👥 Manual Review]
-        E --> F[Merge to Main<br/>🚀 Protected Branch]
+        A[PR with Web suites selected] --> B[Web .NET unit and functional tests]
+        A --> D[Playwright E2E tests]
+        B --> E[Final verify check]
+        D --> E
+        E --> F[Merge requires all required checks to pass]
     end
     
     D -.-> G[❌ Blocks Merge if Failed<br/>User workflows broken]
-    F -.-> H[✅ Main Branch Always<br/>User-Tested & Ready]
     
     classDef prStep fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
     classDef e2eStep fill:#fff3e0,stroke:#f57c00,stroke-width:3px
     classDef successStep fill:#e8f5e8,stroke:#4caf50,stroke-width:2px
     classDef failStep fill:#ffebee,stroke:#f44336,stroke-width:2px
     
-    class A,B,C,E prStep
+    class A,B,E prStep
     class D e2eStep
-    class F,H successStep
+    class F successStep
     class G failStep
 ```
 
@@ -522,7 +516,6 @@ flowchart LR
 - 🛡️ **Quality Gate**: Prevents broken user workflows from reaching main branch
 - ⚡ **Early Detection**: Catches integration issues before they impact team/users
 - 🔄 **Fast Feedback**: Immediate notification if user experience is compromised
-- 🚀 **Confidence**: Main branch always deployable with verified user workflows
 
 ## Quality Assurance Processes
 
@@ -548,31 +541,25 @@ flowchart TD
     
     subgraph "⚡ Pull Request Validation 🔍"
         direction TB
-        PR1[Quality Gates Before Main]
-        PR2[E2E Validation at PR Time]
-        PR3[Complete Workflow Testing]
+        PR1[Verify selects suites by changed paths]
+        PR2[Run Markdownlint and selected suites]
+        PR3[Final verify check]
         
-        PR1 --> PR1A[Unit Tests ✅<br/>Integration Tests ✅]
-        PR2 --> PR2A[npx playwright test<br/>🎭 End-to-end browser testing]
-        PR3 --> PR3A[User workflow validation<br/>before main branch merge]
+        PR1 --> PR2 --> PR3
     end
     
-    subgraph "CI/CD Pipeline 🚀"
+    subgraph "Other GitHub Actions Runs"
         direction TB
-        C1[Launch Aspire Application]
-        C2[Run All Test Suites]
-        C3[Post-Merge Validation]
+        C1[Manual Verify run]
+        C2[Push to main]
         
-        C1 --> C1A[dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj]
-        C2 --> C2A[dotnet test<br/>All unit and integration tests]
-        C3 --> C3A[Continuous monitoring<br/>& smoke tests]
+        C1 --> C1A[All suites without path filters]
+        C2 --> C2A[Separate workflows with path filters]
     end
     
     D1 --> PR1
     D2 --> PR1
-    D3 --> PR2
-    PR2 --> C1
-    PR3 --> C2
+    D3 --> PR1
 ```
 
 #### Development Phase
@@ -600,33 +587,34 @@ cd tests/Catalog.FunctionalTests
 dotnet test --filter "Category=Catalog.FunctionalTests"
 ```
 
-#### ⚡ Pull Request Validation (Before Main Branch)
-```bash
-# E2E tests run during PR validation - BEFORE code reaches main
-# This ensures complete user workflow validation prior to merge
+#### Pull Request Validation
 
-# 1. Unit and Integration tests must pass first
-dotnet test # Fast feedback validation
+The [Verify workflow](.github/workflows/verify.yml) runs Markdownlint on every PR and selects test suites based on the changed paths.
 
-# 2. End-to-End validation at PR time
-npx playwright test # Browser-based workflow testing
-# ✅ User can browse products
-# ✅ User can add items to cart
-# ✅ User can complete checkout flow
-# ✅ Authentication workflows work
+| PR changes | Test suites |
+| --- | --- |
+| Web/backend only | .NET Web unit and functional tests, plus Playwright E2E tests |
+| MAUI only | MAUI client build and unit tests |
+| Both Web/backend and MAUI | All three suites |
+| Markdown only | None |
 
-# 3. Only after ALL tests pass, code can merge to main
+On a PR, changes to the Verify workflow itself select all three suites. The final `verify` job expects selected checks to succeed and unselected checks to be skipped. It is the check intended for branch protection.
+
+#### Run Full QA on Demand
+
+In GitHub, go to **Actions > Verify > Run workflow**, select the branch to test, and click **Run workflow**. This requires write access and the manual trigger must be available on the default branch. The selected branch must also contain the updated workflow.
+
+With the GitHub CLI, run the workflow on `main` (replace `main` to test a different branch):
+
+```console
+gh workflow run verify.yml --ref main
 ```
 
-#### CI/CD Pipeline (Post-Merge to Main)
-```bash
-# Launch Aspire application
-dotnet run --project src/eShop.AppHost/eShop.AppHost.csproj
+The manual run ignores path filters and runs Markdownlint, [.NET Web unit and functional tests](.github/workflows/pr-validation.yml), [Playwright E2E tests](.github/workflows/playwright.yml), and the [.NET MAUI build and unit tests](.github/workflows/pr-validation-maui.yml). It does not deploy the application. **Re-run all jobs** on a PR run keeps that PR's path filters; use **Run workflow** to force all suites.
 
-# Run all test suites for continuous validation
-dotnet test # All unit and integration tests
-npx playwright test # Additional E2E validation in deployed environment
-```
+#### Validation on `main`
+
+On pushes to `main`, the three test workflows run separately with their own path filters. There is no automatic unfiltered post-merge run. Use [Run Full QA on Demand](#run-full-qa-on-demand) to validate all suites on `main` together.
 
 ### Authentication & Authorization QA
 
@@ -892,12 +880,8 @@ flowchart TD
 6. **Browser Compatibility**: Playwright tests across multiple browsers
 
 ### Deployment Quality Assurance
-```bash
-# Pre-deployment validation
-dotnet test                           # All unit and integration tests
-npx playwright test                   # End-to-end validation
-dotnet run --project eShop.AppHost   # Aspire orchestration validation
-```
+
+Before deploying, [run full QA on demand](#run-full-qa-on-demand) on the branch you plan to deploy. Playwright starts the Aspire AppHost automatically for the browser tests.
 
 ## Best Practices & Guidelines
 
@@ -931,8 +915,7 @@ dotnet run --project eShop.AppHost   # Aspire orchestration validation
 - **Performance Baselines**: Include basic performance assertions
 
 ### For End-to-End Testing
-- **⚡ PR-Time Execution**: E2E tests MUST run during Pull Request validation, not after merge to main
-- **Quality Gate Philosophy**: Treat E2E tests as mandatory checkpoint before main branch integration
+- **PR-Time Execution**: E2E tests run before merge for PRs that match the Web path filter
 - **User Journey Focus**: Test complete workflows from user perspective at PR time
 - **Page Object Pattern**: Organize selectors and interactions
 - **Stable Selectors**: Use reliable element selection strategies for consistent PR validation
@@ -940,7 +923,7 @@ dotnet run --project eShop.AppHost   # Aspire orchestration validation
 - **Visual Validation**: Include key visual elements verification
 - **Mobile Responsiveness**: Test across different viewport sizes
 - **Fast Feedback**: Ensure E2E tests provide rapid feedback to developers during PR process
-- **Blocking Strategy**: Configure PR protection rules to prevent merge if E2E tests fail
+- **Blocking Strategy**: Require the final `verify` check in branch protection so a selected E2E job failure blocks the merge
 
 ## Conclusion
 
@@ -983,7 +966,7 @@ mindmap
 
 1. **Comprehensive Test Coverage** - Multiple testing strategies for different components
 2. **Modern Infrastructure Testing** - Aspire-based integration tests with real containers
-3. **⚡ PR-Time Quality Gates** - End-to-End tests execute during Pull Request validation, ensuring main branch always contains user-tested code
+3. **PR-Time Quality Gates** - Verify runs the test suites relevant to a PR and supports full QA on demand
 4. **Fast Development Feedback** - Unit tests provide immediate validation
 5. **Production Confidence** - Container-based testing mirrors production environment
 6. **Cross-Platform Validation** - MAUI testing ensures multi-platform compatibility

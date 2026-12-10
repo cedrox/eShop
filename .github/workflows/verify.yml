@@ -1,15 +1,16 @@
 name: Verify
 
-# Runs every PR check. The final `verify` job always runs and is the single
-# check to mark as required in branch protection.
+# Runs applicable PR checks or full QA on demand. The final `verify` job
+# is the single check to mark as required in branch protection.
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: verify-${{ github.event.pull_request.number }}
+  group: verify-${{ github.event.pull_request.number || format('manual-{0}', github.run_id) }}
   cancel-in-progress: true
 
 jobs:
@@ -20,12 +21,19 @@ jobs:
       maui: ${{ steps.filter.outputs.maui }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: github.event_name == 'pull_request'
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Detect changed files
+      - name: Select test suites
         id: filter
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+            echo "maui=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           # The PR checkout is a merge commit whose first parent is the base branch.
           # Disable rename detection so both removed and added paths are routed.
           git diff --no-renames --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"

@@ -1,5 +1,9 @@
 # How to run test
 
+## Full QA in GitHub Actions
+
+Use **Actions > Verify > Run workflow** to run all CI suites without path filters. See [Run Full QA on Demand](QA.md#run-full-qa-on-demand) for details.
+
 ## run aspire 
 To run Aspire, you can follow these steps:
 ```bash

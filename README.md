@@ -77,6 +77,8 @@ When you are finished, run `aspire stop`. See the [`aspire start` command](https
 
 ### Running tests
 
+To run all CI suites regardless of changed files, use **Actions > Verify > Run workflow**. See [Run Full QA on Demand](QA.md#run-full-qa-on-demand) for branch selection and GitHub CLI instructions.
+
 Run the server tests:
 
 ```powershell
